@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: yearn/yearn-gha/.github/workflows/cloudflare-deploy.yml@1f0f151f2cc5d2ae16f3e43c7d7b35b867d6bd31
+    uses: yearn/yearn-gha/.github/workflows/cloudflare-deploy-simple.yml@c5a89152ba13397c42f86e3db239358a1a08632d
     with:
       project: apr-oracle
       sync-secrets: false
