@@ -13,7 +13,7 @@ import { useDiscoverVaultByAddress } from '@/hooks/useDiscoverVaultByAddress'
 import { type VaultData, useGetVaults } from '@/hooks/useGetVaults'
 import { useInput } from '@/hooks/useInput'
 import { usePreloadTokenImages } from '@/hooks/usePreloadTokenImages'
-import { findTokenPrice, useTokenPrices } from '@/hooks/useTokenPrices'
+import { useTokenPrice } from '@/hooks/useTokenPrices'
 import { calculateDelta, isYvUsdVault } from '@yearn-oracle-watch/sdk'
 import { TriangleAlert } from 'lucide-react'
 import React from 'react'
@@ -95,7 +95,6 @@ const VaultQueryCard: React.FC = () => {
 
   // Data hooks
   const { data, isLoading, error } = useGetVaults()
-  const { data: pricesData } = useTokenPrices()
   const inputHook = useInput(18)
   const [inputValue] = inputHook
 
@@ -244,10 +243,11 @@ const VaultQueryCard: React.FC = () => {
 
   // Vault and price calculations
   const vaultSymbol = selectedVault?.asset?.symbol || 'yvUSDC'
-  const assetPrice =
-    pricesData && selectedVault?.asset?.address && selectedVault?.chainId
-      ? findTokenPrice(pricesData, selectedVault.asset.address, selectedVault.chainId)
-      : null
+  const { data: assetPriceData } = useTokenPrice(
+    selectedVault?.chainId,
+    selectedVault?.asset?.address,
+  )
+  const assetPrice = assetPriceData ?? null
 
   const handleQuery = () => {
     if (!selectedVault?.address) {

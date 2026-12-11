@@ -50,7 +50,7 @@ export class Sdk {
     const defaultConfig: SdkConfig = {
       endpoints: {
         kong: 'https://kong.yearn.fi/api/gql',
-        yDaemon: 'https://ydaemon.yearn.fi',
+        prices: 'https://yearn.fi/api/prices/spot',
       },
       defaultCacheOptions: {
         staleTime: 1000 * 60, // 1 minute

@@ -2,7 +2,7 @@ import { readContracts } from '@wagmi/core'
 import { aprOracleAbi, aprOracleAddress, erc20Abi, v3VaultAbi } from '@yearn-oracle-watch/contracts'
 import _ from 'lodash'
 import { KongDataSource } from 'src/datasources/KongDataSource'
-import { YDaemonDataSource } from 'src/datasources/YDaemonDataSource'
+import { YearnPricesDataSource } from 'src/datasources/YearnPricesDataSource'
 import { calculatePercentChange, formatApr } from 'src/utils/apr'
 import {
   getAprOracleVaultAddresses,
@@ -33,22 +33,22 @@ const devLog = (...args: Parameters<typeof console.log>) => {
 
 export class CoreDataSource {
   public readonly kong: KongDataSource
-  public readonly yDaemon: YDaemonDataSource
+  public readonly prices: YearnPricesDataSource
   private readonly wagmiConfig
 
   constructor(context: SdkContext) {
     this.wagmiConfig = context.wagmiConfig
     this.kong = new KongDataSource(context, 'kong')
-    this.yDaemon = new YDaemonDataSource(context, 'yDaemon')
+    this.prices = new YearnPricesDataSource(context, 'yearnPrices')
   }
 
   async initialize(): Promise<void> {
-    await Promise.all([this.kong.initialize(), this.yDaemon.initialize()])
+    await Promise.all([this.kong.initialize(), this.prices.initialize()])
   }
 
   dispose(): void {
     this.kong.dispose()
-    this.yDaemon.dispose()
+    this.prices.dispose()
   }
 
   async getAprOracleData(vaultAddress: Address, chainId: number, delta: bigint) {

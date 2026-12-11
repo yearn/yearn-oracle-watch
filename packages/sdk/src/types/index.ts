@@ -5,7 +5,7 @@ import { Config } from '@wagmi/core'
 export interface SdkConfig {
   endpoints: {
     kong: string
-    yDaemon: string
+    prices: string
   }
   defaultCacheOptions?: Partial<FetchQueryOptions>
 }

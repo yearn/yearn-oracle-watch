@@ -29,7 +29,7 @@ const createDataSource = () =>
     config: {
       endpoints: {
         kong: 'https://kong.example',
-        yDaemon: 'https://ydaemon.example',
+        prices: 'https://prices.example',
       },
     },
   })
